@@ -1,0 +1,57 @@
+<%= form_with(model: lesson) do |form| %>
+  <% if lesson.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(lesson.errors.count, "error") %> prohibited this lesson from being saved:</h2>
+
+      <ul>
+        <% lesson.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :study_group_id, style: "display: block" %>
+    <%= form.text_field :study_group_id %>
+  </div>
+
+  <div>
+    <%= form.label :teacher_id, style: "display: block" %>
+    <%= form.text_field :teacher_id %>
+  </div>
+
+  <div>
+    <%= form.label :subject_id, style: "display: block" %>
+    <%= form.text_field :subject_id %>
+  </div>
+
+  <div>
+    <%= form.label :classroom_id, style: "display: block" %>
+    <%= form.text_field :classroom_id %>
+  </div>
+
+  <div>
+    <%= form.label :time_slot_id, style: "display: block" %>
+    <%= form.text_field :time_slot_id %>
+  </div>
+
+  <div>
+    <%= form.label :day_of_week, style: "display: block" %>
+    <%= form.number_field :day_of_week %>
+  </div>
+
+  <div>
+    <%= form.label :week_type, style: "display: block" %>
+    <%= form.text_field :week_type %>
+  </div>
+
+  <div>
+    <%= form.label :lesson_type, style: "display: block" %>
+    <%= form.text_field :lesson_type %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

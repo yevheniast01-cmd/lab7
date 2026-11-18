@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  course: 1
+  speciality: MyString
+  students_count: 1
+
+two:
+  name: MyString
+  course: 1
+  speciality: MyString
+  students_count: 1

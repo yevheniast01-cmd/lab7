@@ -1,0 +1,11 @@
+<% content_for :title, "New study group" %>
+
+<h1>New study group</h1>
+
+<%= render "form", study_group: @study_group %>
+
+<br>
+
+<div>
+  <%= link_to "Back to study groups", study_groups_path %>
+</div>

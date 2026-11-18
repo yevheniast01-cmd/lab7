@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Study groups" %>
+
+<h1>Study groups</h1>
+
+<div id="study_groups">
+  <% @study_groups.each do |study_group| %>
+    <%= render study_group %>
+    <p>
+      <%= link_to "Show this study group", study_group %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New study group", new_study_group_path %>
