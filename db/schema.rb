@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_18_184814) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_18_215936) do
   create_table "classrooms", force: :cascade do |t|
     t.string "number"
     t.string "building"
@@ -45,6 +45,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_184814) do
     t.integer "students_count"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "curator_id"
+    t.index ["curator_id"], name: "index_study_groups_on_curator_id", unique: true
   end
 
   create_table "subjects", force: :cascade do |t|
@@ -52,6 +54,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_184814) do
     t.integer "hours"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "subjects_teachers", id: false, force: :cascade do |t|
+    t.integer "subject_id", null: false
+    t.integer "teacher_id", null: false
+    t.index ["subject_id", "teacher_id"], name: "index_subjects_teachers_on_subject_id_and_teacher_id", unique: true
   end
 
   create_table "teachers", force: :cascade do |t|
@@ -76,4 +84,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_184814) do
   add_foreign_key "lessons", "subjects"
   add_foreign_key "lessons", "teachers"
   add_foreign_key "lessons", "time_slots"
+  add_foreign_key "study_groups", "teachers", column: "curator_id"
 end
