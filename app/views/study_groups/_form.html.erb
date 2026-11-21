@@ -1,37 +1,27 @@
 <%= form_with(model: study_group) do |form| %>
   <% if study_group.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(study_group.errors.count, "error") %> prohibited this study_group from being saved:</h2>
-
-      <ul>
-        <% study_group.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+    <div class='alert alert-danger'>
+      <% study_group.errors.full_messages.each do |message| %>
+        <div><%= message %></div>
+      <% end %>
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
+  <div class='mb-3'>
+    <%= form.label :name, class: 'form-label' %>
+    <%= form.text_field :name, class: 'form-control' %>
   </div>
-
-  <div>
-    <%= form.label :course, style: "display: block" %>
-    <%= form.number_field :course %>
+  <div class='mb-3'>
+    <%= form.label :course, class: 'form-label' %>
+    <%= form.number_field :course, class: 'form-control' %>
   </div>
-
-  <div>
-    <%= form.label :speciality, style: "display: block" %>
-    <%= form.text_field :speciality %>
+  <div class='mb-3'>
+    <%= form.label :specialty, class: 'form-label' %>
+    <%= form.text_field :specialty, class: 'form-control' %>
   </div>
-
-  <div>
-    <%= form.label :students_count, style: "display: block" %>
-    <%= form.number_field :students_count %>
+  <div class='mb-3'>
+    <%= form.label :students_count, class: 'form-label' %>
+    <%= form.number_field :students_count, class: 'form-control' %>
   </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
+  <%= form.submit class: 'btn btn-success' %>
 <% end %>

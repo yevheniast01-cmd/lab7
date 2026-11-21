@@ -1,4 +1,4 @@
-<p style="color: green"><%= notice %></p>
+
 
 <%= render @study_group %>
 
@@ -8,3 +8,36 @@
 
   <%= button_to "Destroy this study group", @study_group, method: :delete %>
 </div>
+<h2 class='mt-4'>Group schedule</h2>
+<table class='table table-bordered'>
+  <thead>
+    <tr><th>Day</th><th>Pair</th><th>Subject</th><th>Teacher</th><th>Classroom</th><th>Type</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @study_group.lessons.includes(:time_slot, :subject, :teacher, :classroom).sort_by { |l| [l.day_of_week.to_i, l.time_slot.number.to_i] }.each do |lesson| %>
+      <tr>
+        <td><%= Lesson::DAYS[lesson.day_of_week] %></td>
+        <td><%= lesson.time_slot.number %> (<%= lesson.time_slot.starts_at&.strftime('%H:%M') %>)</td>
+        <td><%= lesson.subject.name %></td>
+        <td><%= lesson.teacher.full_name %></td>
+        <td><%= lesson.classroom.number %></td>
+        <td><%= lesson.lesson_type %></td>
+        <td><%= button_to 'Delete', study_group_lesson_path(@study_group, lesson), method: :delete, class: 'btn btn-sm btn-outline-danger' %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Add lesson</h2>
+<%= form_with model: [@study_group, Lesson.new], data: { turbo: false } do |f| %>
+  <div class='row g-2 mb-3'>
+    <div class='col-md-3'><%= f.collection_select :subject_id, Subject.order(:name), :id, :name, {}, class: 'form-select' %></div>
+    <div class='col-md-3'><%= f.collection_select :teacher_id, Teacher.order(:full_name), :id, :full_name, {}, class: 'form-select' %></div>
+    <div class='col-md-2'><%= f.collection_select :classroom_id, Classroom.order(:number), :id, :number, {}, class: 'form-select' %></div>
+    <div class='col-md-2'><%= f.select :day_of_week, Lesson::DAYS.map { |n, d| [d, n] }, {}, class: 'form-select' %></div>
+    <div class='col-md-2'><%= f.collection_select :time_slot_id, TimeSlot.order(:number), :id, :number, {}, class: 'form-select' %></div>
+    <div class='col-md-3'><%= f.select :week_type, Lesson::WEEK_TYPES, {}, class: 'form-select' %></div>
+    <div class='col-md-3'><%= f.select :lesson_type, Lesson::LESSON_TYPES, {}, class: 'form-select' %></div>
+    <div class='col-md-2'><%= f.submit 'Add', class: 'btn btn-success w-100' %></div>
+  </div>
+<% end %>

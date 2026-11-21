@@ -1,0 +1,11 @@
+<h1>Class Schedule Support System</h1>
+<p>Web application for creating and viewing the class schedule of an educational institution.</p>
+<ul>
+  <li>Study groups: <%= @groups_count %></li>
+  <li>Teachers: <%= @teachers_count %></li>
+  <li>Lessons in schedule: <%= @lessons_count %></li>
+</ul>
+<p>
+  <%= link_to 'Schedule', lessons_path %> |
+  <%= link_to 'About', about_path %>
+</p>

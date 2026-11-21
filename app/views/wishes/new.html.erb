@@ -1,0 +1,12 @@
+<h1>Teacher's schedule wish</h1>
+
+<%= form_with scope: :wish, url: wish_submit_path, data: { turbo: false } do |f| %>
+  <p><%= f.label :teacher_id, 'Teacher' %><br>
+     <%= f.collection_select :teacher_id, Teacher.order(:full_name), :id, :full_name %></p>
+  <p><%= f.label :day, 'Preferred day' %><br>
+     <%= f.select :day, %w[Monday Tuesday Wednesday Thursday Friday Saturday] %></p>
+  <p><%= f.label :time_slot_id, 'Preferred pair' %><br>
+     <%= f.collection_select :time_slot_id, TimeSlot.order(:number), :id, :number %></p>
+  <p><%= f.label :comment %><br><%= f.text_area :comment %></p>
+  <p><%= f.submit 'Send' %></p>
+<% end %>

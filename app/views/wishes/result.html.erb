@@ -1,0 +1,6 @@
+<h1>Wish received</h1>
+<p>Teacher: <%= @teacher&.full_name %></p>
+<p>Day: <%= @wish[:day] %></p>
+<p>Pair: <%= @time_slot&.number %> (<%= @time_slot&.starts_at&.strftime('%H:%M') %>)</p>
+<p>Comment: <%= @wish[:comment] %></p>
+<%= link_to 'Home', root_path %>
