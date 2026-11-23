@@ -1,4 +1,5 @@
 class TimeSlotsController < ApplicationController
+  before_action :require_dispatcher!, except: [:index, :show]
   before_action :set_time_slot, only: %i[ show edit update destroy ]
 
   # GET /time_slots or /time_slots.json

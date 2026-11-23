@@ -3,11 +3,16 @@
 <%= render @study_group %>
 
 <div>
-  <%= link_to "Edit this study group", edit_study_group_path(@study_group) %> |
+  <% if current_user.dispatcher? %>
+    <%= link_to "Edit this study group", edit_study_group_path(@study_group) %> |
+  <% end %>
   <%= link_to "Back to study groups", study_groups_path %>
 
-  <%= button_to "Destroy this study group", @study_group, method: :delete %>
+  <% if current_user.dispatcher? %>
+    <%= button_to "Destroy this study group", @study_group, method: :delete %>
+  <% end %>
 </div>
+
 <h2 class='mt-4'>Group schedule</h2>
 <table class='table table-bordered'>
   <thead>
@@ -22,22 +27,28 @@
         <td><%= lesson.teacher.full_name %></td>
         <td><%= lesson.classroom.number %></td>
         <td><%= lesson.lesson_type %></td>
-        <td><%= button_to 'Delete', study_group_lesson_path(@study_group, lesson), method: :delete, class: 'btn btn-sm btn-outline-danger' %></td>
+        <td>
+          <% if current_user.dispatcher? %>
+            <%= button_to 'Delete', study_group_lesson_path(@study_group, lesson), method: :delete, class: 'btn btn-sm btn-outline-danger' %>
+          <% end %>
+        </td>
       </tr>
     <% end %>
   </tbody>
 </table>
 
-<h2>Add lesson</h2>
-<%= form_with model: [@study_group, Lesson.new], data: { turbo: false } do |f| %>
-  <div class='row g-2 mb-3'>
-    <div class='col-md-3'><%= f.collection_select :subject_id, Subject.order(:name), :id, :name, {}, class: 'form-select' %></div>
-    <div class='col-md-3'><%= f.collection_select :teacher_id, Teacher.order(:full_name), :id, :full_name, {}, class: 'form-select' %></div>
-    <div class='col-md-2'><%= f.collection_select :classroom_id, Classroom.order(:number), :id, :number, {}, class: 'form-select' %></div>
-    <div class='col-md-2'><%= f.select :day_of_week, Lesson::DAYS.map { |n, d| [d, n] }, {}, class: 'form-select' %></div>
-    <div class='col-md-2'><%= f.collection_select :time_slot_id, TimeSlot.order(:number), :id, :number, {}, class: 'form-select' %></div>
-    <div class='col-md-3'><%= f.select :week_type, Lesson::WEEK_TYPES, {}, class: 'form-select' %></div>
-    <div class='col-md-3'><%= f.select :lesson_type, Lesson::LESSON_TYPES, {}, class: 'form-select' %></div>
-    <div class='col-md-2'><%= f.submit 'Add', class: 'btn btn-success w-100' %></div>
-  </div>
+<% if current_user.dispatcher? %>
+  <h2>Add lesson</h2>
+  <%= form_with model: [@study_group, Lesson.new], data: { turbo: false } do |f| %>
+    <div class='row g-2 mb-3'>
+      <div class='col-md-3'><%= f.collection_select :subject_id, Subject.order(:name), :id, :name, {}, class: 'form-select' %></div>
+      <div class='col-md-3'><%= f.collection_select :teacher_id, Teacher.order(:full_name), :id, :full_name, {}, class: 'form-select' %></div>
+      <div class='col-md-2'><%= f.collection_select :classroom_id, Classroom.order(:number), :id, :number, {}, class: 'form-select' %></div>
+      <div class='col-md-2'><%= f.select :day_of_week, Lesson::DAYS.map { |n, d| [d, n] }, {}, class: 'form-select' %></div>
+      <div class='col-md-2'><%= f.collection_select :time_slot_id, TimeSlot.order(:number), :id, :number, {}, class: 'form-select' %></div>
+      <div class='col-md-3'><%= f.select :week_type, Lesson::WEEK_TYPES, {}, class: 'form-select' %></div>
+      <div class='col-md-3'><%= f.select :lesson_type, Lesson::LESSON_TYPES, {}, class: 'form-select' %></div>
+      <div class='col-md-2'><%= f.submit 'Add', class: 'btn btn-success w-100' %></div>
+    </div>
+  <% end %>
 <% end %>

@@ -1,4 +1,5 @@
-class WishesController < ApplicationController
+class WishesController < 
+  before_action :deny_students
   def new
   end
 
@@ -13,5 +14,10 @@ class WishesController < ApplicationController
 
   def wish_params
     params.require(:wish).permit(:teacher_id, :day, :time_slot_id, :comment)
+  end
+  def deny_students
+    if current_user.student?
+      redirect_to root_path, alert: "Wishes are available to teachers only."
+    end
   end
 end

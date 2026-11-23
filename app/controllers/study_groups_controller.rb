@@ -1,4 +1,5 @@
 class StudyGroupsController < ApplicationController
+  before_action :require_dispatcher!, except: [:index, :show]
   before_action :set_study_group, only: %i[ show edit update destroy ]
 
   # GET /study_groups or /study_groups.json

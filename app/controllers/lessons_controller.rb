@@ -1,4 +1,5 @@
 class LessonsController < ApplicationController
+  before_action :require_dispatcher!, except: [:index, :show]
   before_action :set_lesson, only: %i[ show edit update destroy ]
 
   # GET /lessons or /lessons.json

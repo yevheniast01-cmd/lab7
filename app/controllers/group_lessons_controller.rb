@@ -1,4 +1,5 @@
 class GroupLessonsController < ApplicationController
+  before_action :require_dispatcher!
   before_action :set_study_group
 
   def create

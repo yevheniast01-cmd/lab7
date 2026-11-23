@@ -1,4 +1,5 @@
 class SubjectsController < ApplicationController
+  before_action :require_dispatcher!, except: [:index, :show]
   before_action :set_subject, only: %i[ show edit update destroy ]
 
   # GET /subjects or /subjects.json

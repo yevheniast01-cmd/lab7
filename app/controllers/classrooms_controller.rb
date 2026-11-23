@@ -1,4 +1,5 @@
 class ClassroomsController < ApplicationController
+  before_action :require_dispatcher!, except: [:index, :show]
   before_action :set_classroom, only: %i[ show edit update destroy ]
 
   # GET /classrooms or /classrooms.json

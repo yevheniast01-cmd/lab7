@@ -1,11 +1,18 @@
 <h1>Class Schedule Support System</h1>
-<p>Web application for creating and viewing the class schedule of an educational institution.</p>
-<ul>
-  <li>Study groups: <%= @groups_count %></li>
-  <li>Teachers: <%= @teachers_count %></li>
-  <li>Lessons in schedule: <%= @lessons_count %></li>
-</ul>
-<p>
-  <%= link_to 'Schedule', lessons_path %> |
-  <%= link_to 'About', about_path %>
-</p>
+<p>Web application for creating and viewing the class schedule.</p>
+
+<% if user_signed_in? %>
+  <div class='alert alert-primary'>
+    Welcome, <strong><%= current_user.full_name %></strong>! Role: <%= current_user.role %>
+  </div>
+  <ul>
+    <li>Study groups: <%= @groups_count %></li>
+    <li>Teachers: <%= @teachers_count %></li>
+    <li>Lessons: <%= @lessons_count %></li>
+  </ul>
+  <%= link_to 'Open schedule', lessons_path, class: 'btn btn-primary' %>
+<% else %>
+  <div class='alert alert-info'>Please log in to view the schedule.</div>
+  <%= link_to 'Log in', new_user_session_path, class: 'btn btn-primary' %>
+  <%= link_to 'Sign up', new_user_registration_path, class: 'btn btn-outline-primary' %>
+<% end %>
